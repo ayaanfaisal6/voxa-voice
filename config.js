@@ -1,0 +1,1 @@
+window.VOXA_CONFIG = {};

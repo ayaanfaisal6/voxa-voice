@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voxa — Real-time voice changer for Windows</title>
+  <meta name="description" content="Change your voice live in Discord, games and streams. Hear eight effects, adjust pitch and record a clip in your browser.">
+  <meta name="theme-color" content="#070911">
+  <link rel="icon" href="voxa.svg">
+  <link rel="preload" as="font" type="font/woff2" href="inter.woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=1.2.9">
+  <script defer src="config.js"></script>
+  <script defer src="audio/peaks.js?v=1.2.6"></script>
+  <script defer src="site.js?v=1.2.9"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.6q0-2.4 2.2-1.2L21 11q1.5 1 0 2L8.2 20.6Q6 22 6 19.5Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M7 5v14M17 5v14"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top"><img alt="" src="voxa.svg" width="40" height="40">Voxa</a>
+    <nav><a href="#voices">Voices</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <a class="btn glass small" href="#pricing">Explore Pro</a>
+  </header>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="intro">
+        <div class="eyebrow">Windows voice changer · Browser preview</div>
+        <h1>One mic.<br>Eight voices.</h1>
+        <p>Switch voices in Discord, games and streams. Adjust your pitch and hear each change live in your headphones.</p>
+        <div class="buttons">
+          <a class="btn light" href="./try/">Try in browser</a>
+          <a class="btn glass" href="#voices">Hear all voices</a>
+        </div>
+        <div class="caption">Windows 10 &amp; 11 &nbsp;·&nbsp; Download coming soon</div>
+      </div>
+      <div class="stage">
+        <div class="sound" aria-hidden="true"></div>
+        <img class="orb" src="orb.svg" alt="">
+        <div class="player glass">
+          <button class="toggle" aria-label="Play Batman" aria-describedby="playingTier"><svg><use href="#play"/></svg></button>
+          <div class="track">
+            <span id="playingName">Batman</span><span class="tier" id="playingTier">Pro</span><time id="duration">–:––</time>
+            <div id="bars" aria-hidden="true"></div>
+          </div>
+          <button id="prev" aria-label="Previous voice"><svg><use href="#next"/></svg></button>
+          <button id="nextVoice" aria-label="Next voice"><svg><use href="#next"/></svg></button>
+        </div>
+        <div id="audioError" role="status"></div>
+      </div>
+    </section>
+    <section class="wrap block" id="voices">
+      <h2>Hear the difference</h2>
+      <p>Preview all eight voices here. Clean and Robot are free on Windows. The other six require Pro.</p>
+      <div id="samples"></div>
+      <p class="credit">Demo voices generated with <a target="_blank" rel="noopener" href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a> and processed by Voxa.</p>
+    </section>
+    <section class="wrap block" id="pricing">
+      <h2>Pricing</h2>
+      <p>Start free with Clean and Robot. A one-time Pro purchase unlocks all eight voices. No subscription.</p>
+      <div class="plans">
+        <article>
+          <h3>Voxa Free</h3><div class="price">$0</div>
+          <ul><li>Clean and Robot voices</li><li>Pitch, formant and effect intensity</li><li>Three-band EQ and automatic leveling</li><li>On-device AI noise removal on Windows</li><li>Live monitoring and Discord cable routing</li></ul>
+          <a class="btn glass" href="./try/">Try in browser</a>
+        </article>
+        <article class="premium">
+          <h3>Voxa Pro <span id="priceLabel">Planned launch price</span></h3><div class="price">$9.99 <s id="regularPrice" hidden>$19.99</s></div>
+          <ul><li>Everything in Free, plus all six Pro voices</li><li>Nine presets with custom pitch and tone</li><li>Keyboard shortcuts, even outside Voxa</li><li>Lifetime personal use with two activations</li></ul>
+          <a class="btn light" id="buy" target="_blank" rel="noopener" hidden>Buy Pro on Gumroad <svg><use href="#arrow"/></svg></a>
+          <div id="coming" class="btn glass">Pro coming soon</div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap block answers" id="faq">
+      <div><h2>FAQ</h2><a id="support" hidden>Contact support ↗</a></div>
+      <div>
+        <details><summary>How do I get started?</summary><p>Select Try in browser, then Try sample or Start mic. Choose a voice, tap Record and Finish, then share your clip. Keep the page open while recording. Routing to other apps requires the Windows version.</p></details>
+        <details><summary>How do I use Voxa in Discord or a game?</summary><p>1. Select Set up VB-CABLE in the installer. The driver needs administrator access and a Windows restart.</p><p>2. In Voxa’s audio settings, choose your microphone and headphones. Select Discord or Other app, choose CABLE Input, then click Done and Start mic.</p><p>3. If Discord desktop doesn’t switch automatically, open User Settings → Voice &amp; Video → Input Device and select CABLE Output. In a game, choose CABLE Output as the microphone.</p><p>VB-CABLE by VB-Audio is donationware. You can support the project at <a href="https://vb-audio.com/Cable/" rel="noopener" target="_blank">www.vb-cable.com</a>.</p></details>
+        <details><summary>Where does my microphone audio go?</summary><p>Voxa processes your voice on your PC and sends it to the outputs you choose. Your voice chat or streaming app handles its own audio. Playing a sample on this website never accesses your mic.</p></details>
+        <details><summary>How do I activate Pro?</summary><p>After purchase, Gumroad emails your license key. Open Get Pro in Voxa and enter the key. Each Windows account on each Windows installation counts as one activation. Two accounts on one PC use both slots. Reinstalling Voxa under the same account on the same Windows installation reuses its slot.</p><p>Activation sends your key and a hashed identifier to our service. We check the purchase with Gumroad and store the sale ID, identifier and last activation time. After activation you can use Pro offline.</p></details>
+        <details><summary>Can I transfer my Pro license or get a refund?</summary><p>Pro is a one-time personal license for two activations. Keep your key private. Reply to your Gumroad receipt to transfer an activation or request a refund. Stop using the old copy when transferring, or all Pro copies after a refund. Saved offline copies cannot be remotely disabled. Local consumer rights apply.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><img alt="" src="voxa.svg" width="32" height="32">Voxa</a><span>© 2026 Voxa</span><a href="#faq">Setup &amp; privacy</a></footer>
+</body>
+</html>
